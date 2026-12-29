@@ -119,6 +119,7 @@ function showAward(){
 }
 function nextAward(){
  if(awardIndex<awards.length-1){awardIndex++;showAward();return;}
+ awardIndex=awards.length;
  document.getElementById('awardNumber').textContent='Главная награда вечера';
  document.getElementById('awardTitle').textContent='GRAND PRIX 2026';
  document.getElementById('awardWinner').textContent='Лучшая семья года';
