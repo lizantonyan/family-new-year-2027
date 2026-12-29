@@ -28,7 +28,7 @@ main{max-width:1000px;margin:auto;padding:18px}section{padding:60px 0;border-bot
 <div id="countdown">До Нового года</div>
 <button onclick="document.querySelector('#welcome').scrollIntoView({behavior:'smooth'})">Начать вечер</button>
 </div></header>
-<nav><a href="#welcome">Начало</a><a href="#family">Семья</a><a href="#quiz">Викторина</a><a href="#games">Игры</a><a href="#awards">Премия</a><a href="#wishes">Финал</a></nav>
+<nav><a href="#welcome">Начало</a><a href="#family">Семья</a><a href="#film">Киноистория</a><a href="#quiz">Викторина</a><a href="#games">Игры</a><a href="#awards">Премия</a><a href="#wishes">Финал</a></nav>
 <main>
 <section id="welcome"><div class="kicker">Добро пожаловать</div><h2>Этот вечер — про нас</h2>
 <p class="intro">Сегодня не нужно никуда спешить. Вспомним смешное, проверим, насколько хорошо мы друг друга знаем, вручим семейные награды и загадаем желания на 2027 год.</p>
@@ -56,10 +56,10 @@ const questions=[
 "Кто чаще всего говорит: «Я только на минутку»?",
 "Кто лучше всех умеет хранить семейные секреты?",
 "Кто первым заметит, что кому-то нужна помощь?",
-"Кто с наибольшей вероятностью уснёт раньше новогоднего боя курантов?"
+"Кто с наибольшей вероятностью уснёт раньше новогоднего боя курантов?",\n"Кто стал новым хвостатым участником нашей семьи в 2026 году?"
 ];
 let qi=0;
-function renderQuestion(){document.getElementById('qnum').textContent=`Вопрос ${qi+1} из ${questions.length}`;document.getElementById('question').textContent=questions[qi];document.getElementById('feedback').textContent='';let box=document.getElementById('answers');box.innerHTML='';['Лиза','Влад','Оля','Саша','Оксана','Денис','София','Матвей','Бабуля','Бика'].forEach(n=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{document.getElementById('feedback').textContent='Ваш выбор: '+n+'. Теперь пусть остальные объяснят, согласны ли они!';};box.appendChild(b);});}
+function renderQuestion(){document.getElementById('qnum').textContent=`Вопрос ${qi+1} из ${questions.length}`;document.getElementById('question').textContent=questions[qi];document.getElementById('feedback').textContent='';let box=document.getElementById('answers');box.innerHTML='';['Лиза','Влад','Оля','Саша','Оксана','Денис','София','Матвей','Бабуля','Бика','Арчи 🐾'].forEach(n=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{document.getElementById('feedback').textContent='Ваш выбор: '+n+'. Теперь пусть остальные объяснят, согласны ли они!';};box.appendChild(b);});}
 function nextQuestion(){qi=(qi+1)%questions.length;renderQuestion();}
 const challenges=["Изобразите без слов, как кто-то из семьи собирается в поездку.","Назовите по одному качеству, за которое вы цените человека справа.","Расскажите короткую смешную историю, связанную с семейным праздником.","Придумайте семейный девиз на 2027 год.","Скажите тост, в котором будут слова «мандарины», «приключение» и «дом».","Изобразите любимую семейную традицию так, чтобы остальные её угадали.","Назовите вещь, которую вы хотите чаще делать всей семьёй.","Сделайте общее фото в самой торжественной позе."];
 function newChallenge(){document.getElementById('challenge').textContent=challenges[Math.floor(Math.random()*challenges.length)];}
