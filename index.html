@@ -29,7 +29,7 @@ main{max-width:1400px;margin:auto;padding:24px 4vw}section{padding:80px 0;border
 #spin{font-size:17px;padding:21px 38px;margin-top:25px}.hint{font:14px Arial,sans-serif;color:var(--muted);margin-top:18px;line-height:1.5}
 #countdown{font-size:clamp(32px,5vw,58px);color:var(--gold);letter-spacing:3px;margin:28px 0}
 footer{text-align:center;padding:70px 15px;color:var(--muted);font-size:20px}footer span{color:var(--gold);font-size:clamp(32px,4vw,48px)}
-@media(max-width:850px){.wheel-layout{grid-template-columns:1fr}.wheel-wrap{width:min(82vw,650px)}.wheel-panel{min-height:330px}section{padding:55px 0}nav{gap:6px}nav a{font-size:13px}}
+.awards-stage{max-width:1000px;margin:35px auto 0;text-align:center;background:linear-gradient(145deg,rgba(31,68,53,.96),rgba(10,27,20,.98));border:1px solid var(--line);padding:clamp(28px,5vw,64px);min-height:490px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 20px 70px #0006}.award-overline{font:13px Arial,sans-serif;letter-spacing:4px;color:var(--gold);text-transform:uppercase}.award-number{font:14px Arial,sans-serif;color:var(--muted);letter-spacing:3px;margin:18px 0}.award-title{font-size:clamp(34px,5vw,62px);font-weight:normal;line-height:1.15;color:var(--gold);margin:14px auto;max-width:850px}.award-winner{font-size:clamp(42px,7vw,82px);font-weight:normal;margin:22px 0 10px}.award-description{font-size:clamp(19px,2.3vw,27px);line-height:1.55;color:var(--cream);max-width:790px;min-height:84px;margin:12px auto 22px}.award-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.award-status{font:13px Arial,sans-serif;color:var(--muted);margin-top:22px}.award-trophy{font-size:clamp(50px,7vw,76px);color:var(--gold);line-height:1}.award-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}.award-controls button{min-width:170px}@media(max-width:850px){.wheel-layout{grid-template-columns:1fr}.wheel-wrap{width:min(82vw,650px)}.wheel-panel{min-height:330px}section{padding:55px 0}nav{gap:6px}nav a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -41,7 +41,7 @@ footer{text-align:center;padding:70px 15px;color:var(--muted);font-size:20px}foo
 <div id="countdown">До Нового года</div>
 <button onclick="document.querySelector('#welcome').scrollIntoView({behavior:'smooth'})">Начать вечер</button>
 </div></header>
-<nav><a href="#welcome">Начало</a><a href="#family">Наша семья</a><a href="#film">Фильм о нашем годе</a><a href="#wishes">Колесо пожеланий</a></nav>
+<nav><a href="#welcome">Начало</a><a href="#family">Наша семья</a><a href="#film">Фильм о нашем годе</a><a href="#awards">Family Awards</a><a href="#wishes">Колесо пожеланий</a></nav>
 <main>
 <section id="welcome"><div class="kicker">Добро пожаловать</div><h2>Сегодня всё просто</h2>
 <p class="intro">Сегодня на одном экране — наша общая история: люди, события и моменты, из которых сложился этот год. Вспомним, что нас объединяло, посмотрим семейный фильм, а затем доверим случаю выбрать имя. Для каждого на колесе приготовлено отдельное пожелание — с теплом, характером и небольшой долей новогодней магии.</p>
@@ -50,6 +50,16 @@ footer{text-align:center;padding:70px 15px;color:var(--muted);font-size:20px}foo
 <div class="people"><span class="person">Лиза</span><span class="person">Влад</span><span class="person">Оля</span><span class="person">Саша</span><span class="person">Оксана</span><span class="person">Денис</span><span class="person">София</span><span class="person">Матвей</span><span class="person">Бабуля</span><span class="person">Бика</span></div>
 </section>
 <section id="film" class="film-section"><div class="kicker">Киноистория семьи</div><h2>Наш год. Наши люди. Наши моменты.</h2><p class="intro">Год больших перемен, маленьких приключений и событий, которые теперь стали частью нашей семейной истории.</p><div class="cinema"><div class="cinema-frame"><iframe src="https://www.youtube-nocookie.com/embed/krtfOhiH5xw?rel=0" title="Наш 2026 — семейный фильм" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div><p class="muted" style="margin-top:16px">Семейный фильм · 2026</p></div></section>
+<section id="awards"><div class="kicker">Особое событие вечера</div><h2>THE FAMILY AWARDS 2026</h2><p class="intro">За выдающиеся достижения в области семейной жизни. Сегодня каждый получит свою награду — совершенно заслуженно и совершенно без возможности отказаться.</p>
+<div class="awards-stage" aria-live="polite">
+<div class="award-trophy" aria-hidden="true">✦</div><div class="award-overline">Церемония семейных наград</div>
+<div id="awardNumber" class="award-number">10 номинаций · 10 победителей</div>
+<div id="awardTitle" class="award-title">Вечер объявляется открытым</div>
+<div id="awardWinner" class="award-winner">THE FAMILY AWARDS</div>
+<div id="awardDescription" class="award-description">Устраивайтесь поудобнее. Сегодня ведущий — этот экран. Вам остаётся только смотреть, слушать и узнавать своих.</div>
+<div class="award-actions"><button id="awardStart" onclick="startAwards()">Начать церемонию</button><button class="alt" id="awardNext" onclick="nextAward()" hidden>Следующая награда</button><button class="alt" id="awardRepeat" onclick="repeatAward()" hidden>Повторить</button></div>
+<div class="award-status" id="awardStatus">Звук включится после нажатия кнопки. Голос зависит от возможностей телевизора или браузера.</div>
+</div></section>
 <section id="wishes"><div class="kicker">Один поворот — одно имя</div><h2>Колесо пожеланий</h2><p class="intro">У каждого из нас — свой сюжет, свои маленькие победы и большие планы. Пусть в этот раз имя выберет случай, а за ним откроется пожелание, адресованное только одному человеку. Не предсказание и не список обещаний — скорее добрая мысль о том, каким может стать его 2027 год.</p>
 <div class="wheel-layout">
 <div class="wheel-wrap"><div class="pointer"></div><canvas id="wheel" width="1000" height="1000" aria-label="Колесо с именами членов семьи"></canvas><div class="wheel-center"></div></div>
@@ -58,6 +68,71 @@ footer{text-align:center;padding:70px 15px;color:var(--muted);font-size:20px}foo
 </main>
 <footer><span>С Новым 2027 годом!</span><p>Пусть хорошее становится привычным, а близкие всегда будут рядом.</p></footer>
 <script>
+
+const awards=[
+{ name:'Лиза', title:'Роспотребнадзор в одном лице', text:'За безошибочное обнаружение продуктов, чья дата годности вызывает вопросы. Там, где другие видят ужин, Лиза проводит независимую экспертизу. Ни один йогурт не получит условно-досрочного освобождения без её проверки.'},
+{ name:'Влад', title:'Нарушитель законов пространства и времени', text:'За способность добраться практически в любую точку за десять минут. Учёные пока не объяснили этот феномен. Семья просто сообщает адрес — и начинает засекать время.'},
+{ name:'Оля', title:'Доктор Дулиттл: собачья редакция', text:'За веру в то, что однажды Арчи заговорит. Возможно, он уже умеет, просто пока выбирает слова. А Оля — единственный человек, который готов довести этот разговор до полноценного интервью.'},
+{ name:'Саша', title:'Если этого нет — напечатаем', text:'За уверенность, что у любой вещи есть решение, а у решения — подходящая модель для 3D-принтера. В этой семье фраза «такого не бывает» звучит как техническое задание.'},
+{ name:'Оксана', title:'Национальный архив семейной жизни', text:'За документирование всего, что движется, улыбается, собирается за столом или просто оказалось рядом. Благодаря ей семейная память не зависит от того, кто что помнит: всё уже снято.'},
+{ name:'Денис', title:'Кошачий агент под прикрытием', text:'За особые отношения с кошками, которые официально, конечно, никак не подтверждены. Но улики накапливаются: взгляды, забота и подозрительно мягкое отношение к усатым.'},
+{ name:'Матвей', title:'Купил дешевле. Продал дороже.', text:'За предпринимательское чутьё, способность увидеть потенциальную сделку там, где остальные видят просто вещь, и талант находить покупателя. У семейных предметов рядом с Матвеем появляется рыночная стоимость.'},
+{ name:'София', title:'Финансовый запрос года', text:'За стабильность, с которой после школы звучит вопрос о пятидесяти леях, и настойчивость, достойную отдельного отдела переговоров. А подготовка новогоднего списка желаний стала настолько масштабной, что Деду Морозу пришлось бы открыть личный кабинет.'},
+{ name:'Бабуля', title:'Турист без права отказа', text:'За участие во всех семейных экспедициях — от моря до санатория. Маршрут уже составлен, вещи почти собраны, а вопрос «хочешь ли поехать?» в нашей семье считается формальностью.'},
+{ name:'Бика', title:'Последняя надежда любой вещи', text:'За способность починить, подшить, перешить и вернуть к жизни то, что остальные уже мысленно отправили на пенсию. Если вещь ещё существует — значит, у неё есть шанс попасть к Бике.'}
+];
+let awardIndex=-1;
+function awardSpeak(text){
+ if(!('speechSynthesis' in window)){document.getElementById('awardStatus').textContent='Озвучка не поддерживается этим браузером. Текст церемонии остаётся на экране.';return;}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='ru-RU';utterance.rate=.88;utterance.pitch=.92;utterance.volume=1;
+ const voices=window.speechSynthesis.getVoices();
+ const ru=voices.filter(v=>/^ru([_-]|$)/i.test(v.lang));
+ const preferred=ru.find(v=>/natural|premium|enhanced|google|microsoft/i.test(v.name))||ru[0];
+ if(preferred)utterance.voice=preferred;
+ utterance.onstart=()=>document.getElementById('awardStatus').textContent='Ведущий говорит…';
+ utterance.onend=()=>document.getElementById('awardStatus').textContent='Готово. Нажмите «Следующая награда», когда будете готовы.';
+ utterance.onerror=()=>document.getElementById('awardStatus').textContent='Не удалось включить голос. Проверьте звук и поддержку озвучки на телевизоре.';
+ window.speechSynthesis.speak(utterance);
+}
+function startAwards(){
+ document.getElementById('awardStart').hidden=true;
+ document.getElementById('awardNext').hidden=false;
+ document.getElementById('awardRepeat').hidden=false;
+ awardIndex=-1;
+ document.getElementById('awardNumber').textContent='Открытие церемонии';
+ document.getElementById('awardTitle').textContent='Дамы и господа…';
+ document.getElementById('awardWinner').textContent='THE FAMILY AWARDS 2026';
+ document.getElementById('awardDescription').textContent='Добро пожаловать на главную семейную церемонию года. Сегодня мы отметим людей, чьи таланты, привычки и особые способности невозможно было оставить без внимания. Итак, начинаем!';
+ awardSpeak('Дамы и господа! Добро пожаловать на главную семейную церемонию года — The Family Awards 2026. Сегодня мы отметим людей, чьи таланты, привычки и особые способности невозможно было оставить без внимания. Итак, начинаем!');
+ document.getElementById('awardNext').textContent='Первая награда';
+}
+function showAward(){
+ const a=awards[awardIndex];
+ document.getElementById('awardNumber').textContent='Номинация '+String(awardIndex+1).padStart(2,'0')+' / '+awards.length;
+ document.getElementById('awardTitle').textContent=a.title;
+ document.getElementById('awardWinner').textContent='Победитель — '+a.name;
+ document.getElementById('awardDescription').textContent=a.text;
+ document.getElementById('awardNext').textContent=awardIndex===awards.length-1?'Завершить церемонию':'Следующая награда';
+ awardSpeak('Номинация. '+a.title+'. Победитель — '+a.name+'. '+a.text);
+}
+function nextAward(){
+ if(awardIndex<awards.length-1){awardIndex++;showAward();return;}
+ document.getElementById('awardNumber').textContent='Главная награда вечера';
+ document.getElementById('awardTitle').textContent='GRAND PRIX 2026';
+ document.getElementById('awardWinner').textContent='Лучшая семья года';
+ document.getElementById('awardDescription').textContent='За то, что при всех различиях, характерах, привычках и совершенно разных представлениях о том, как всё должно быть, мы остаёмся одной командой. Эта награда — всем нам.';
+ document.getElementById('awardNext').hidden=true;
+ document.getElementById('awardRepeat').hidden=false;
+ awardSpeak('И наконец, главная награда вечера. Гран-при две тысячи двадцать шестого года — Лучшая семья года. За то, что при всех различиях, характерах, привычках и совершенно разных представлениях о том, как всё должно быть, мы остаёмся одной командой. Эта награда — всем нам. С Новым годом!');
+}
+function repeatAward(){
+ if(awardIndex<0){startAwards();return;}
+ if(awardIndex>=awards.length){awardSpeak('Гран-при две тысячи двадцать шестого года — Лучшая семья года. Эта награда — всем нам.');return;}
+ const a=awards[awardIndex];awardSpeak('Номинация. '+a.title+'. Победитель — '+a.name+'. '+a.text);
+}
+
 const people=['Лиза','Влад','Оля','Саша','Оксана','Денис','София','Матвей','Бабуля','Бика'];
 const wishes={
 'Лиза':'Пусть в новом году у тебя будет столько смелости, сколько идей в голове, и столько свободного времени, чтобы хотя бы часть этих идей успеть воплотить. Пусть рядом будут люди, с которыми можно быть собой, а счастье не придётся откладывать «до момента, когда всё будет готово».',
